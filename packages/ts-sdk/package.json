@@ -1,0 +1,42 @@
+{
+  "name": "@rfb-rtc/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK para o RFB RTC Unified API Gateway (Reforma Tributária LC 214/2025 & NT 2026.005)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test dist/client.test.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "keywords": [
+    "reforma-tributaria",
+    "receita-federal",
+    "ibs",
+    "cbs",
+    "lc-214-2025",
+    "nt-2026-005",
+    "simples-nacional",
+    "danfse",
+    "sdk"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

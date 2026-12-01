@@ -1,0 +1,35 @@
+# Python virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Node / TypeScript SDK
+node_modules/
+packages/ts-sdk/node_modules/
+packages/ts-sdk/dist/
+npm-debug.log*
+
+# Local environment secrets
+.env
+.env.local
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated temporary outputs
+*.tmp
+*.log

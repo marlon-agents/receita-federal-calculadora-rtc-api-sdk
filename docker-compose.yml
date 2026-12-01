@@ -1,0 +1,83 @@
+services:
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rfb-rtc-gateway-sdk:latest
+    container_name: rfb-rtc-gateway
+    ports:
+      - "${GATEWAY_PORT:-8000}:8000"
+    environment:
+      RFB_MODE: "${RFB_MODE:-auto}"
+      RFB_REGIME_GERAL_URL: "${RFB_REGIME_GERAL_URL:-http://rfb-regime-regular:8080/api/calculadora}"
+      RFB_SIMPLES_NACIONAL_URL: "${RFB_SIMPLES_NACIONAL_URL:-http://rfb-simples-nacional:8082/api}"
+      RFB_DANFSE_URL: "${RFB_DANFSE_URL:-http://rfb-gerador-danfse:8081}"
+      RFB_HTTP_TIMEOUT: "${RFB_HTTP_TIMEOUT:-5.0}"
+      RFB_HTTP_RETRIES: "${RFB_HTTP_RETRIES:-2}"
+      RFB_CACHE_TTL_SECONDS: "${RFB_CACHE_TTL_SECONDS:-300}"
+      GATEWAY_API_KEY: "${GATEWAY_API_KEY:-}"
+    networks:
+      - rfb-net
+    restart: unless-stopped
+
+  # =========================================================================
+  # Serviços oficiais open-source da Receita Federal do Brasil (LC 214/2025)
+  # Ative com: docker compose --profile rfb-official up --build
+  # =========================================================================
+
+  rfb-regime-regular:
+    profiles: ["rfb-official"]
+    image: "${RFB_REGIME_REGULAR_IMAGE:-ghcr.io/receitafederal/calculadora-rtc-regime-regular:latest}"
+    container_name: rfb-calculadora-regime-regular
+    ports:
+      - "8080:8080"
+    environment:
+      SERVER_PORT: "8080"
+      SERVER_SERVLET_CONTEXT_PATH: "/api/calculadora"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/api/calculadora/actuator/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+    networks:
+      - rfb-net
+    restart: unless-stopped
+
+  rfb-simples-nacional:
+    profiles: ["rfb-official"]
+    image: "${RFB_SIMPLES_NACIONAL_IMAGE:-ghcr.io/receitafederal/calculadora-rtc-simples-nacional:latest}"
+    container_name: rfb-calculadora-simples-nacional
+    ports:
+      - "8082:8082"
+    environment:
+      SERVER_PORT: "8082"
+      API_PREFIX: "/api"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8082/api/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+    networks:
+      - rfb-net
+    restart: unless-stopped
+
+  rfb-gerador-danfse:
+    profiles: ["rfb-official"]
+    image: "${RFB_GERADOR_DANFSE_IMAGE:-ghcr.io/receitafederal/calculadora-rtc-gerador-danfse:latest}"
+    container_name: rfb-gerador-danfse
+    ports:
+      - "8081:8081"
+    environment:
+      PORT: "8081"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+    networks:
+      - rfb-net
+    restart: unless-stopped
+
+networks:
+  rfb-net:
+    driver: bridge
