@@ -8,6 +8,10 @@
 [![Reforma Tributária](https://img.shields.io/badge/LC%20214%2F2025-NT%202026.005-f59e0b?style=for-the-badge)](#cobertura-tributária-lc-2142025-e-nt-2026005)
 [![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-22c55e?style=for-the-badge)](LICENSE)
 
+## Prévia
+
+[![Prévia da landing page](docs/3-landing.png)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/)
+
 > **Página de Apresentação Interativa (GitHub Pages):** [https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/)
 
 **API Gateway unificada de produção em FastAPI + SDK Python (`rfb_rtc_sdk`) + SDK TypeScript (`@rfb-rtc/sdk`) + CLI (`rfb-rtc`) + orquestração Docker Compose** integrando os **3 repositórios oficiais de código aberto da Reforma Tributária da Receita Federal do Brasil** (LC 214/2025 e NT 2026.005):
