@@ -1,11 +1,11 @@
-# RFB RTC Unified API Gateway, SDKs & CLI
+# API Gateway Unificada, SDK Python/TypeScript e CLI — Calculadora RTC (Receita Federal)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)](packages/ts-sdk)
-[![Reforma Tributária](https://img.shields.io/badge/LC%20214%2F2025-NT%202026.005-16a34a.svg)](#cobertura-tributária-lc-2142025--nt-2026005)
+[![Reforma Tributária](https://img.shields.io/badge/LC%20214%2F2025-NT%202026.005-16a34a.svg)](#cobertura-tributária-lc-2142025-e-nt-2026005)
 
-**Gateway unificado de produção em FastAPI + SDK Python (`rfb_rtc_sdk`) + SDK TypeScript (`@rfb-rtc/sdk`) + CLI (`rfb-rtc`) + orquestração Docker Compose** integrando os **3 repositórios oficiais open-source da Reforma Tributária da Receita Federal do Brasil** (LC 214/2025 e NT 2026.005):
+**API Gateway unificada de produção em FastAPI + SDK Python (`rfb_rtc_sdk`) + SDK TypeScript (`@rfb-rtc/sdk`) + CLI (`rfb-rtc`) + orquestração Docker Compose** integrando os **3 repositórios oficiais de código aberto da Reforma Tributária da Receita Federal do Brasil** (LC 214/2025 e NT 2026.005):
 
 1. **`calculadora-rtc-regime-regular`** (`http://localhost:8080/api/calculadora`) — IBS, CBS, Imposto Seletivo, Base Unificada, XML NT 2026.005 e Dados Abertos.
 2. **`calculadora-rtc-simples-nacional`** (`http://localhost:8082/api`) — Observabilidade Simples Nacional, Cálculo Não-Assistido (`tpDoc=91`), Fator R, Sublimite e diagnósticos `VSN-001`..`VSN-040`.
@@ -36,7 +36,7 @@ flowchart LR
 
 ---
 
-## Cobertura Tributária (LC 214/2025 & NT 2026.005)
+## Cobertura Tributária (LC 214/2025 e NT 2026.005)
 
 - **Regime Geral (`/v1/regime-geral/calcular` e `/observabilidade`)**:
   - **Cesta Básica Nacional** (`NCM 10063021`, `cClassTrib 200003`, `CST 200`): redução de **-100%** (alíquota efetiva zero) com `memoriaCalculo`.

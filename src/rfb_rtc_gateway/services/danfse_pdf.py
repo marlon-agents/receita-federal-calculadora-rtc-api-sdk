@@ -449,7 +449,7 @@ def generate_danfse_pdf(xml_content: str, stc: int = 0, canhoto: bool = False) -
     pdf.cell(
         0,
         5,
-        _pdf_safe("Documento gerado pelo RFB RTC Unified API Gateway (modo Sandbox deterministico compativel com calculadora-rtc-gerador-danfse)."),
+        _pdf_safe("Documento gerado pela API Gateway Unificada da Calculadora RTC (modo Sandbox deterministico compativel com calculadora-rtc-gerador-danfse)."),
         align="C",
         new_x="LMARGIN",
         new_y="NEXT",

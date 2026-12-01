@@ -61,10 +61,10 @@ def create_app(
         await router.aclose()
 
     application = FastAPI(
-        title="RFB RTC Unified API Gateway",
+        title="API Gateway Unificada — Calculadora RTC (Receita Federal)",
         description=(
-            "API Gateway unificado para os 3 repositórios oficiais open-source da Reforma Tributária "
-            "da Receita Federal (LC 214/2025 & NT 2026.005): Regime Geral, Simples Nacional e Gerador DANFSe, "
+            "API Gateway unificada para os 3 repositórios oficiais open-source da Reforma Tributária "
+            "da Receita Federal (LC 214/2025 e NT 2026.005): Regime Geral, Simples Nacional e Gerador DANFSe, "
             "com motor híbrido auto|live|sandbox."
         ),
         version=cfg.app_version,

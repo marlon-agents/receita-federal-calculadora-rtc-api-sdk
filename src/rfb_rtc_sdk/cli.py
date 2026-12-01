@@ -24,7 +24,7 @@ from rfb_rtc_sdk.client import RfbRtcClient, RfbRtcError, RfbRtcValidationError
 
 app = typer.Typer(
     name="rfb-rtc",
-    help="CLI oficial do RFB RTC Unified API Gateway (Reforma Tributária LC 214/2025 & NT 2026.005).",
+    help="CLI oficial da API Gateway Unificada — Calculadora RTC da Receita Federal (LC 214/2025 e NT 2026.005).",
     no_args_is_help=True,
 )
 console = Console()
@@ -32,14 +32,14 @@ console = Console()
 
 @app.command("serve")
 def serve(
-    host: str = typer.Option("0.0.0.0", "--host", help="Host de bind do servidor FastAPI"),
+    host: str = typer.Option("0.0.0.0", "--host", help="Endereço de escuta do servidor FastAPI"),
     port: int = typer.Option(8000, "--port", help="Porta HTTP"),
     mode: str = typer.Option("auto", "--mode", help="Modo do motor: auto | live | sandbox"),
-    reload: bool = typer.Option(False, "--reload", help="Ativar auto-reload em desenvolvimento"),
+    reload: bool = typer.Option(False, "--reload", help="Ativar recarregamento automático em desenvolvimento"),
 ) -> None:
-    """Inicia o servidor FastAPI do RFB RTC Unified API Gateway."""
+    """Inicia o servidor FastAPI da API Gateway Unificada da Calculadora RTC."""
     os.environ["RFB_MODE"] = mode
-    console.print(f"[bold cyan]RFB RTC Gateway[/bold cyan] iniciando em http://{host}:{port} (RFB_MODE={mode})")
+    console.print(f"[bold cyan]API Gateway RTC (RFB)[/bold cyan] iniciando em http://{host}:{port} (RFB_MODE={mode})")
     uvicorn.run("rfb_rtc_gateway.app:app", host=host, port=port, reload=reload)
 
 

@@ -1,8 +1,8 @@
 # `@rfb-rtc/sdk`
 
-TypeScript SDK sem dependências de runtime (baseado em `fetch` nativo) para o **RFB RTC Unified API Gateway** (Reforma Tributária LC 214/2025 & NT 2026.005).
+SDK TypeScript sem dependências de execução (baseado em `fetch` nativo) para a **API Gateway Unificada da Calculadora RTC da Receita Federal** (Reforma Tributária LC 214/2025 e NT 2026.005).
 
-## Build e Testes
+## Compilação e Testes
 
 ```bash
 npm install

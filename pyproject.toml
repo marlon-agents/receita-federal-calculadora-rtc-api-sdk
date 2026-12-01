@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "rfb-rtc-gateway-sdk"
 version = "0.1.0"
-description = "Unified FastAPI API Gateway, Python SDK, TypeScript SDK & CLI for Receita Federal's Brazilian Tax Reform (LC 214/2025 & NT 2026.005) engines"
+description = "API Gateway Unificada (FastAPI), SDK Python/TypeScript e CLI para as Calculadoras da Reforma Tributária da Receita Federal (LC 214/2025 e NT 2026.005)"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
