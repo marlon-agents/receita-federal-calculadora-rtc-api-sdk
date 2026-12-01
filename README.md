@@ -10,7 +10,7 @@
 
 ## Prévia
 
-[![Prévia da landing page](docs/1-landing.png)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/)
+[![Prévia da landing page](docs/3-landing.png)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/)
 
 > **Página de Apresentação Interativa (GitHub Pages):** [https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/)
 
