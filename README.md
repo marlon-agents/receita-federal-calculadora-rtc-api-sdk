@@ -1,9 +1,14 @@
-# API Gateway Unificada, SDK Python/TypeScript e CLI — Calculadora RTC (Receita Federal)
+# API Gateway Unificada, SDK Python/TypeScript e CLI — Calculadora RTC da Receita Federal (Reforma Tributária LC 214/2025)
 
-[![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6.svg)](packages/ts-sdk)
-[![Reforma Tributária](https://img.shields.io/badge/LC%20214%2F2025-NT%202026.005-16a34a.svg)](#cobertura-tributária-lc-2142025-e-nt-2026005)
+**Gateway FastAPI, SDK Python (`rfb_rtc_sdk`), SDK TypeScript (`@rfb-rtc/sdk`) e CLI (`rfb-rtc`) compatíveis com a Calculadora RTC da Receita Federal do Brasil: CBS, IBS, Imposto Seletivo (IS), Simples Nacional, Base Unificada, XML (NT 2026.005) e DANFSe PDF.**
+
+[![Landing Page](https://img.shields.io/badge/Landing%20Page-GitHub%20Pages-0ea5e9?style=for-the-badge)](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/)
+[![CI](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk/actions/workflows/ci.yml)
+[![Compatível Receita Federal](https://img.shields.io/badge/Receita%20Federal-Compat%C3%ADvel%20RTC-10b981?style=for-the-badge)](https://github.com/ReceitaFederal)
+[![Reforma Tributária](https://img.shields.io/badge/LC%20214%2F2025-NT%202026.005-f59e0b?style=for-the-badge)](#cobertura-tributária-lc-2142025-e-nt-2026005)
+[![Licença: MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-22c55e?style=for-the-badge)](LICENSE)
+
+> **Página de Apresentação Interativa (GitHub Pages):** [https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/)
 
 **API Gateway unificada de produção em FastAPI + SDK Python (`rfb_rtc_sdk`) + SDK TypeScript (`@rfb-rtc/sdk`) + CLI (`rfb-rtc`) + orquestração Docker Compose** integrando os **3 repositórios oficiais de código aberto da Reforma Tributária da Receita Federal do Brasil** (LC 214/2025 e NT 2026.005):
 
@@ -13,11 +18,24 @@
 
 ---
 
+## Ecossistema Completo — Suíte Receita Federal (4 Repositórios)
+
+Esta suíte de código aberto estende os projetos oficiais publicados em [github.com/ReceitaFederal](https://github.com/ReceitaFederal) com quatro soluções complementares e 100% em Português do Brasil:
+
+| Projeto | Função Principal | Repositório GitHub | Landing Page (GitHub Pages) |
+| :--- | :--- | :--- | :--- |
+| **API Gateway & SDKs** *(este repositório)* | API Gateway Unificada (FastAPI), SDK Python/TypeScript e CLI `rfb-rtc` | [receita-federal-calculadora-rtc-api-sdk](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/) |
+| **Copiloto Fiscal IA & MCP** | Servidor MCP com 10 ferramentas determinísticas e Copiloto sem alucinação | [receita-federal-calculadora-rtc-copiloto-mcp](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-copiloto-mcp) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-copiloto-mcp/) |
+| **Auditor Fiscal em Lote** | Auditoria de XML/ZIP/CSV/Excel, curva 2026–2033 e relatórios HTML/PDF/CSV | [receita-federal-calculadora-rtc-auditor-lote](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/) |
+| **Simulador Web Full-Stack** | Comparador Regime Geral vs Simples, Base Unificada, Dados Abertos, XML e DANFSe | [receita-federal-calculadora-rtc-simulador-web](https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web) | [Acessar Página](https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/) |
+
+---
+
 ## Arquitetura & Motor Híbrido (`RFB_MODE=auto|live|sandbox`)
 
 ```mermaid
 flowchart LR
-    Clients["ERP / Python SDK / TS SDK / CLI rfb-rtc"] -->|HTTP + X-API-Key| GW["FastAPI Unified Gateway (:8000)"]
+    Clients["ERP / SDK Python / SDK TypeScript / CLI rfb-rtc"] -->|HTTP + X-API-Key| GW["API Gateway FastAPI (:8000)"]
     GW --> Router["HybridRouterService + TTLCache"]
     Router -->|"RFB_MODE=live ou auto"| Live["RFBLiveClient (httpx Async + Retries)"]
     Router -->|"Fallback ou RFB_MODE=sandbox"| Sandbox["SandboxEngine (LC 214/2025 + lxml + fpdf2)"]
@@ -53,7 +71,7 @@ flowchart LR
   - **`2027–2032`**: ignora `vPIS`/`vCOFINS` (extintos) com `avisos` explícitos; mantém dedução de `vICMS`/`vFCP`.
   - **`2033+`**: ignora `vPIS`/`vCOFINS`/`vICMS`/`vFCP` com `avisos` de vigência plena.
   - Retorna `baseRG` (`baseIS + vIS`), `baseIS` e `baseSN`.
-- **XML Studio NT 2026.005 (`/v1/xml/generate` e `/v1/xml/validate`)**:
+- **Estúdio XML NT 2026.005 (`/v1/xml/generate` e `/v1/xml/validate`)**:
   - Geração e validação estrutural/sintática via `lxml` para grupos `<IBSCBS>` e `<IS>`; `/v1/xml/validate` retorna `true` (HTTP 200) ou HTTP 422 com `linha` e `coluna` exatas.
 - **Gerador DANFSe PDF (`/v1/danfse/pdf?stc=0|1|2&canhoto=true|false`)**:
   - Recebe XML NFS-e (`application/xml`) e gera bytes `%PDF-` reais via `fpdf2`, com marca d'água diagonal para `stc=1` (*CANCELADA*) e `stc=2` (*SUBSTITUÍDA*) e canhoto destacável opcional.
@@ -62,11 +80,11 @@ flowchart LR
 
 ---
 
-## Endpoints do Gateway
+## Endpoints da API Gateway
 
 | Método | Rota | Descrição |
 | :--- | :--- | :--- |
-| `GET` | `/health` | Status do Gateway, modo efetivo (`live`/`sandbox`), cache e probes dos 3 serviços RFB |
+| `GET` | `/health` | Status da Gateway, modo efetivo (`live`/`sandbox`), cache e probes dos 3 serviços RFB |
 | `POST` | `/v1/regime-geral/calcular` | Cálculo determinístico IBS, CBS e IS (Regime Geral) |
 | `POST` | `/v1/regime-geral/observabilidade` | Cálculo Regime Geral com protocolo, alertas e memória consolidada |
 | `POST` | `/v1/simples-nacional/observabilidade` | Apuração e diagnósticos `VSN-*` do Simples Nacional |
@@ -84,17 +102,25 @@ flowchart LR
 
 ## Instalação Rápida (Local)
 
+### 0. Clonar o Repositório
+
+```bash
+git clone https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk.git
+cd receita-federal-calculadora-rtc-api-sdk
+```
+
 ### 1. Gateway, SDK Python e CLI (`uv` + Python 3.10+)
 
 ```powershell
 uv venv .venv
 uv pip install --python .venv\Scripts\python.exe -e ".[dev]"
 
-# Iniciar o Gateway (http://localhost:8000/docs)
+# Iniciar a API Gateway (http://localhost:8000/docs)
 .venv\Scripts\rfb-rtc serve --mode auto --port 8000
 
-# Rodar a suíte de testes Python
+# Rodar a suíte de testes Python (29 testes) e lint Ruff
 .venv\Scripts\pytest -v
+.venv\Scripts\ruff check src tests
 ```
 
 ### 2. SDK TypeScript (`packages/ts-sdk`)
@@ -106,13 +132,13 @@ npm run build
 npm test
 ```
 
-### 3. Docker Compose (Gateway + 3 Serviços Oficiais RFB)
+### 3. Docker Compose (API Gateway + 3 Serviços Oficiais RFB)
 
 ```bash
-# Subir apenas o Gateway em modo auto/sandbox
+# Subir apenas a API Gateway em modo auto/sandbox
 docker compose up --build
 
-# Subir Gateway + os 3 containers oficiais da Receita Federal
+# Subir API Gateway + os 3 containers oficiais da Receita Federal
 RFB_MODE=auto docker compose --profile rfb-official up --build
 ```
 
@@ -120,7 +146,7 @@ RFB_MODE=auto docker compose --profile rfb-official up --build
 
 ## Exemplos de Uso
 
-### Python SDK (`rfb_rtc_sdk`)
+### SDK Python (`rfb_rtc_sdk`)
 
 ```python
 from rfb_rtc_sdk import RfbRtcClient
@@ -148,7 +174,7 @@ with RfbRtcClient(base_url="http://localhost:8000", api_key=None) as client:
     print("IS:", res.total.vIS, "| Base CBS/IBS:", res.total.vBC, "| Total:", res.total.vTotalTributos)
 ```
 
-### TypeScript SDK (`@rfb-rtc/sdk`)
+### SDK TypeScript (`@rfb-rtc/sdk`)
 
 ```ts
 import { RfbRtcClient } from "@rfb-rtc/sdk";
@@ -191,6 +217,18 @@ rfb-rtc danfse nota-nfse.xml --output danfse.pdf --stc 1 --canhoto
 
 ---
 
-## Licença
+## Palavras-chave & Compatibilidade Oficial
 
-Distribuído sob a licença **MIT**. Consulte o arquivo [LICENSE](LICENSE).
+Este repositório preserva total compatibilidade com os contratos públicos dos projetos oficiais da **Receita Federal do Brasil** ([github.com/ReceitaFederal](https://github.com/ReceitaFederal)):
+
+- `ReceitaFederal/calculadora-rtc-regime-regular` — Cálculo de CBS, IBS e Imposto Seletivo (Regime Geral)
+- `ReceitaFederal/calculadora-rtc-simples-nacional` — Observabilidade e cálculo não-assistido do Simples Nacional (`VSN-001`..`VSN-040`)
+- `ReceitaFederal/calculadora-rtc-gerador-danfse` — Geração de DANFSe em PDF a partir do XML NFS-e Padrão Nacional
+
+**Termos cobertos:** Receita Federal, Calculadora RTC, Reforma Tributária, LC 214/2025, NT 2026.005, CBS, IBS, Imposto Seletivo (IS), Simples Nacional, DANFSe, NF-e, NFC-e, NFS-e, API Gateway, FastAPI, SDK Python, SDK TypeScript, CLI.
+
+## Contribuição, Segurança & Licença
+
+- Consulte [CONTRIBUTING.md](CONTRIBUTING.md) para contribuir com melhorias, novos endpoints ou testes.
+- Consulte [SECURITY.md](SECURITY.md) para reportar vulnerabilidades de segurança.
+- Distribuído sob a licença **MIT** — consulte o arquivo [LICENSE](LICENSE).

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Se você utilizar esta API Gateway, SDKs ou CLI da Calculadora RTC em projetos ou publicações técnicas, por favor cite conforme abaixo."
+title: "API Gateway, SDK Python/TypeScript e CLI — Calculadora RTC da Receita Federal (LC 214/2025 e NT 2026.005)"
+version: "1.0.0"
+date-released: "2026-12-01"
+license: MIT
+type: software
+authors:
+  - family-names: "Ferreira"
+    given-names: "Marlon"
+    alias: "marlonferreira1800-hue"
+repository-code: "https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk"
+url: "https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/"
+abstract: "API Gateway unificada em FastAPI, SDK Python, SDK TypeScript e CLI rfb-rtc para integrar sistemas aos repositórios oficiais da Calculadora RTC da Receita Federal (Reforma Tributária LC 214/2025 e NT 2026.005) com motor híbrido live/sandbox."
+keywords:
+  - receita-federal
+  - calculadora-rtc
+  - reforma-tributaria
+  - lc-214-2025
+  - nt-2026-005
+  - cbs
+  - ibs
+  - imposto-seletivo
+  - simples-nacional
+  - danfse
+  - api-gateway
+  - sdk-python
+  - sdk-typescript

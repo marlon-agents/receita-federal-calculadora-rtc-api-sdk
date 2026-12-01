@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Gateway, SDK Python/TypeScript e CLI — Calculadora RTC da Receita Federal | LC 214/2025 e NT 2026.005</title>
+  <meta name="description" content="API Gateway unificada em FastAPI, SDK Python, SDK TypeScript (@rfb-rtc/sdk) e CLI (rfb-rtc) para a Calculadora RTC da Receita Federal (Reforma Tributária LC 214/2025 e NT 2026.005): CBS, IBS, Imposto Seletivo, Simples Nacional, Base Unificada, XML e DANFSe PDF.">
+  <meta name="keywords" content="Receita Federal, Calculadora RTC, Reforma Tributária, LC 214/2025, NT 2026.005, CBS, IBS, Imposto Seletivo, Simples Nacional, DANFSe, NF-e, NFS-e, API Gateway FastAPI, SDK Python, SDK TypeScript, CLI rfb-rtc, calculadora-rtc-regime-regular, calculadora-rtc-simples-nacional, calculadora-rtc-gerador-danfse">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#070b14">
+  <link rel="canonical" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Suíte Calculadora RTC — Receita Federal">
+  <meta property="og:title" content="API Gateway, SDK Python/TypeScript e CLI — Calculadora RTC da Receita Federal (LC 214/2025)">
+  <meta property="og:description" content="Integre ERPs, backends Python e aplicações Node/TypeScript aos 3 microserviços da Reforma Tributária da Receita Federal com motor híbrido Live/Sandbox, TTLCache e CLI pronta para produção.">
+  <meta property="og:url" content="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/">
+  <meta property="og:image" content="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/og-card.svg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="API Gateway, SDKs Python/TypeScript e CLI da Calculadora RTC — Receita Federal">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="API Gateway &amp; SDKs da Calculadora RTC — Receita Federal (LC 214/2025)">
+  <meta name="twitter:description" content="FastAPI Gateway, SDK Python, SDK TypeScript e CLI rfb-rtc para CBS, IBS, Imposto Seletivo, Simples Nacional, XML NT 2026.005 e DANFSe PDF.">
+  <meta name="twitter:image" content="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/og-card.svg">
+
+  <!-- Dados Estruturados JSON-LD (SoftwareApplication + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "API Gateway, SDK Python/TypeScript e CLI — Calculadora RTC da Receita Federal",
+        "alternateName": "receita-federal-calculadora-rtc-api-sdk",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "API Gateway e SDK da Reforma Tributária Brasileira (LC 214/2025)",
+        "operatingSystem": "Linux, macOS, Windows, Docker",
+        "inLanguage": "pt-BR",
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/",
+        "codeRepository": "https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk",
+        "downloadUrl": "https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk/releases",
+        "description": "API Gateway unificada em FastAPI, SDK Python (rfb_rtc_sdk), SDK TypeScript (@rfb-rtc/sdk) e CLI (rfb-rtc) que orquestram os 3 repositórios oficiais da Reforma Tributária da Receita Federal (LC 214/2025 e NT 2026.005) com motor híbrido RFB_MODE=auto|live|sandbox.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Marlon Ferreira",
+          "url": "https://github.com/marlonferreira1800-hue"
+        },
+        "keywords": "Receita Federal, Calculadora RTC, Reforma Tributária, LC 214/2025, NT 2026.005, CBS, IBS, Imposto Seletivo, Simples Nacional, DANFSe, FastAPI, SDK Python, SDK TypeScript, CLI"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Por que usar uma API Gateway unificada sobre os 3 repositórios da Receita Federal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A Receita Federal publica três serviços separados (calculadora-rtc-regime-regular em Java, calculadora-rtc-simples-nacional e calculadora-rtc-gerador-danfse em Go). Esta API Gateway unifica todos sob um único endpoint FastAPI (/v1/*), adiciona autenticação opcional por X-API-Key, cache TTLCache para Dados Abertos, retries, SDKs tipados em Python/TypeScript e fallback determinístico Sandbox."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como funciona o modo híbrido RFB_MODE=auto|live|sandbox?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Em RFB_MODE=auto (padrão), a Gateway tenta acionar os microserviços oficiais da Receita Federal; caso não estejam em execução no ambiente, alterna automaticamente para o motor determinístico Sandbox LC 214/2025. Cada resposta informa exatamente qual motor processou a requisição no cabeçalho X-RFB-Engine-Mode."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quais regras da LC 214/2025 e NT 2026.005 estão implementadas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Inclui Regime Geral (Cesta Básica -100%, Educação/Saúde -60%, Imposto Seletivo compondo base de CBS/IBS e diagnóstico REG-011), Simples Nacional (observabilidade, cálculo não-assistido tpDoc=91, Fator R >= 28%, sublimite e erros VSN-001 a VSN-040), Base Unificada 2026–2033+, geração e validação de XML NT 2026.005 com linha/coluna via lxml e geração de DANFSe PDF real via fpdf2."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como integrar rapidamente em sistemas Python ou Node.js/TypeScript?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Em Python, instale o pacote e utilize RfbRtcClient (síncrono ou assíncrono) para chamar calcular_regime_geral, comparar_regimes, calcular_base_unificada, validar XML e gerar DANFSe. Em TypeScript/Node 18+, utilize @rfb-rtc/sdk com cliente fetch totalmente tipado e zero dependências de runtime."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A CLI rfb-rtc pode ser usada em scripts de CI/CD ou automação fiscal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. A CLI rfb-rtc oferece comandos diretos para iniciar a API Gateway (rfb-rtc serve), calcular tributos por NCM/CST/cClassTrib (rfb-rtc calcular), apurar Base Unificada (rfb-rtc base-unificada), consultar Dados Abertos (rfb-rtc dados-abertos) e gerar PDF DANFSe a partir de XML NFS-e (rfb-rtc danfse)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-elevated: #0d1424;
+      --bg-card: #10192e;
+      --bg-code: #080d19;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --radius: 16px;
+      --shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(56, 189, 248, 0.16), transparent 65%),
+        radial-gradient(800px 480px at 10% 10%, rgba(16, 185, 129, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 20, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1rem; letter-spacing: -0.02em; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--sky), var(--emerald));
+      display: grid; place-items: center; color: #04131c; font-weight: 900; font-size: 0.85rem; flex-shrink: 0;
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.92rem; color: var(--text-muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { padding: 9px 16px; border-radius: 10px; background: var(--sky); color: #04131c !important; font-weight: 700; transition: transform 0.15s ease, filter 0.15s ease; }
+    .nav-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .hero { padding: 76px 0 56px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600; border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-soft);
+    }
+    .badge.emerald { background: var(--emerald-soft); border-color: rgba(16, 185, 129, 0.4); color: #a7f3d0; }
+    .badge.sky { background: var(--sky-soft); border-color: var(--border-strong); color: #bae6fd; }
+    .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+
+    h1 { font-size: clamp(2.1rem, 4.4vw, 3.55rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 850; margin-bottom: 20px; max-width: 980px; }
+    .gradient-text {
+      background: linear-gradient(95deg, #38bdf8 0%, #34d399 55%, #fbbf24 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-lead { font-size: clamp(1.02rem, 1.8vw, 1.2rem); color: var(--text-soft); max-width: 800px; margin-bottom: 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 42px; }
+    .btn { display: inline-flex; align-items: center; gap: 9px; padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 0.96rem; transition: transform 0.15s ease, border-color 0.15s ease; }
+    .btn-primary { background: linear-gradient(135deg, var(--sky), var(--emerald)); color: #031510; box-shadow: 0 10px 26px rgba(56, 189, 248, 0.24); }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-secondary { background: var(--bg-card); border: 1px solid var(--border); color: var(--text); }
+    .btn-secondary:hover { border-color: var(--sky); transform: translateY(-2px); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .kpi { background: rgba(16, 25, 46, 0.72); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .kpi-value { font-size: 1.55rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+    .kpi-label { font-size: 0.84rem; color: var(--text-muted); }
+
+    section { padding: 56px 0; }
+    .section-eyebrow { color: var(--sky); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+    h2 { font-size: clamp(1.55rem, 2.8vw, 2.2rem); letter-spacing: -0.025em; margin-bottom: 12px; }
+    .section-desc { color: var(--text-muted); max-width: 760px; margin-bottom: 32px; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: linear-gradient(180deg, rgba(16, 25, 46, 0.92), rgba(11, 18, 34, 0.92));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.45); transform: translateY(-3px); }
+    .card-tag { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 700; background: var(--sky-soft); color: var(--sky); margin-bottom: 14px; }
+    .card-tag.emerald { background: var(--emerald-soft); color: #6ee7b7; }
+    .card-tag.amber { background: var(--amber-soft); color: #fcd34d; }
+    .card h3 { font-size: 1.12rem; margin-bottom: 10px; }
+    .card p { font-size: 0.93rem; color: var(--text-muted); }
+    code { color: #7dd3fc; font-family: ui-monospace, Consolas, monospace; font-size: 0.86em; }
+
+    .arch-box { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 20px; padding: 28px; box-shadow: var(--shadow); }
+    .arch-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1.25fr; align-items: center; gap: 16px; }
+    .arch-node { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .arch-node.highlight { border-color: var(--border-strong); }
+    .arch-node h3 { font-size: 1rem; margin-bottom: 8px; }
+    .arch-node ul { list-style: none; font-size: 0.86rem; color: var(--text-muted); display: grid; gap: 6px; }
+    .arch-arrow { color: var(--sky); font-size: 1.5rem; font-weight: 800; text-align: center; }
+
+    .code-shell { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+    .tabs-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: rgba(16, 25, 46, 0.9); border-bottom: 1px solid var(--border); }
+    .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn { border: 1px solid transparent; background: transparent; color: var(--text-muted); padding: 8px 14px; border-radius: 9px; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+    .tab-btn:hover { color: var(--text); background: rgba(148, 163, 184, 0.08); }
+    .tab-btn.active { background: var(--sky-soft); border-color: var(--border-strong); color: #bae6fd; }
+    .copy-btn { border: 1px solid var(--border); background: var(--bg-code); color: var(--text-soft); padding: 7px 13px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .copy-btn:hover { border-color: var(--sky); color: #bae6fd; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    pre { margin: 0; padding: 22px; background: var(--bg-code); color: #e2e8f0; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.88rem; overflow-x: auto; line-height: 1.6; }
+    pre code { color: #e2e8f0; font-size: 0.88rem; }
+
+    .faq-list { display: grid; gap: 12px; }
+    details.faq-item { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; }
+    details.faq-item[open] { border-color: rgba(56, 189, 248, 0.35); }
+    summary { cursor: pointer; font-weight: 700; font-size: 1rem; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--sky); font-size: 1.3rem; font-weight: 700; }
+    details[open] summary::after { content: "−"; }
+    .faq-item p { margin-top: 12px; color: var(--text-muted); font-size: 0.94rem; }
+
+    .suite-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .suite-card {
+      background: linear-gradient(180deg, rgba(16, 25, 46, 0.9), rgba(9, 14, 26, 0.95));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .suite-card.current { border-color: var(--border-strong); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25); }
+    .suite-card h3 { font-size: 1.08rem; margin-bottom: 6px; }
+    .suite-card p { font-size: 0.91rem; color: var(--text-muted); }
+    .suite-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .suite-link { font-size: 0.84rem; font-weight: 700; padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border); background: rgba(15, 23, 42, 0.7); color: var(--text-soft); }
+    .suite-link:hover { border-color: var(--sky); color: var(--sky); }
+    .suite-link.primary { background: var(--sky-soft); border-color: var(--border-strong); color: #bae6fd; }
+
+    footer { border-top: 1px solid var(--border); padding: 36px 0 48px; color: var(--text-muted); font-size: 0.88rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 960px) {
+      .kpi-grid, .cards-grid, .suite-grid { grid-template-columns: repeat(2, 1fr); }
+      .arch-flow { grid-template-columns: 1fr; }
+      .arch-arrow { transform: rotate(90deg); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid, .cards-grid, .suite-grid { grid-template-columns: 1fr; }
+      .hero { padding: 48px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#topo">
+        <span class="brand-mark">API</span>
+        <span>Gateway &amp; SDKs — Receita Federal</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#recursos">Recursos</a>
+        <a href="#arquitetura">Arquitetura RFB</a>
+        <a href="#inicio-rapido">Início Rápido</a>
+        <a href="#faq">Perguntas Frequentes</a>
+        <a href="#suite">Suíte Completa</a>
+        <a class="nav-cta" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container">
+        <div class="badges">
+          <span class="badge emerald"><span class="badge-dot"></span>Compatível com Receita Federal — LC 214/2025 &amp; NT 2026.005</span>
+          <span class="badge sky">FastAPI + SDK Python + SDK TypeScript + CLI</span>
+          <span class="badge">Licença MIT • Código Aberto</span>
+          <span class="badge">TTLCache + X-API-Key Opcional</span>
+        </div>
+
+        <h1>
+          API Gateway, SDKs e CLI para a <span class="gradient-text">Calculadora RTC da Receita Federal</span>
+        </h1>
+
+        <p class="hero-lead">
+          Unifique os 3 repositórios oficiais da <strong>Reforma Tributária (LC 214/2025 e NT 2026.005)</strong> em uma única <strong>API Gateway FastAPI</strong> com <strong>SDK Python</strong>, <strong>SDK TypeScript</strong>, <strong>CLI <code>rfb-rtc</code></strong> e motor híbrido <code>RFB_MODE=auto|live|sandbox</code> para <strong>CBS, IBS, Imposto Seletivo, Simples Nacional, XML e DANFSe PDF</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk" target="_blank" rel="noopener noreferrer">
+            Acessar Repositório no GitHub
+          </a>
+          <a class="btn btn-secondary" href="#inicio-rapido">
+            Começar com Python, TS ou CLI
+          </a>
+          <a class="btn btn-secondary" href="#suite">
+            Ver Suíte Receita Federal (4 Projetos)
+          </a>
+        </div>
+
+        <div class="kpi-grid" aria-label="Destaques técnicos">
+          <div class="kpi">
+            <div class="kpi-value">11 Rotas v1</div>
+            <div class="kpi-label">Regime Geral, Simples, Comparador, Base, XML, DANFSe e Dados Abertos</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value">2 SDKs + CLI</div>
+            <div class="kpi-label">Python síncrono/assíncrono, TypeScript strict e CLI Typer</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value">34 Testes</div>
+            <div class="kpi-label">29 testes Pytest + 5 testes Node.js + 0 erros no Ruff e tsc</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-value">Live / Sandbox</div>
+            <div class="kpi-label">Retries assíncronos + fallback determinístico LC 214/2025</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos">
+      <div class="container">
+        <div class="section-eyebrow">Camada de Integração Fiscal</div>
+        <h2>Pronto para conectar ERPs, emissores fiscais e microserviços</h2>
+        <p class="section-desc">
+          Elimine a complexidade de integrar três APIs heterogêneas da Receita Federal com contratos padronizados, cache em memória, observabilidade e clientes tipados.
+        </p>
+
+        <div class="cards-grid">
+          <article class="card">
+            <span class="card-tag">Regime Geral</span>
+            <h3>CBS, IBS, Imposto Seletivo e REG-011</h3>
+            <p>
+              Suporte completo a Cesta Básica (<code>10063021</code>/<code>200003</code>, -100%), Educação e Saúde (<code>122011200</code>/<code>200028</code>, -60%), IS na base de CBS/IBS (<code>22030000</code>/<code>000001</code>) e detecção de inconsistência <code>REG-011</code> com <code>memoriaCalculo</code>.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag emerald">Simples Nacional</span>
+            <h3>Observabilidade, Não-Assistido e Fator R</h3>
+            <p>
+              Rotas <code>/v1/simples-nacional/observabilidade</code> e <code>/nao-assistido</code> (<code>tpDoc=91</code>), avaliação automática de Fator R ≥ 28% (Anexo V → III), sublimite estadual, Art. 41 e diagnósticos <code>VSN-001</code> a <code>VSN-040</code>.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag amber">Transição 2026–2033</span>
+            <h3>Base Unificada e Comparador de Regimes</h3>
+            <p>
+              Apure <code>baseRG</code>, <code>baseIS</code> e <code>baseSN</code> respeitando a extinção de PIS/COFINS em 2027 e ICMS/FCP em 2033, e compare Regime Geral vs Simples DAS vs Simples Por Fora com crédito B2B.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag">XML &amp; DANFSe</span>
+            <h3>NT 2026.005 (lxml) e PDF Real (fpdf2)</h3>
+            <p>
+              Gere e valide grupos <code>&lt;IBSCBS&gt;</code> e <code>&lt;IS&gt;</code> (retornando <code>true</code> ou HTTP 422 com linha e coluna) e converta XML NFS-e em PDF DANFSe real com marcas d'água (<code>stc=0|1|2</code>) e canhoto destacável.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag emerald">Dados Abertos</span>
+            <h3>8 Catálogos com TTLCache</h3>
+            <p>
+              Consulte <code>ncm</code>, <code>nbs</code>, <code>cst</code>, <code>cclasstrib</code>, <code>aliquotas</code>, <code>atividades-simples</code>, <code>fundamentacoes</code> e <code>erros</code> via <code>/v1/dados-abertos/{recurso}</code> com sinalização <code>X-RFB-Cache: HIT|MISS</code>.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="card-tag amber">SDKs &amp; Segurança</span>
+            <h3>Python, TypeScript, CLI e X-API-Key</h3>
+            <p>
+              Clientes oficiais <code>rfb_rtc_sdk</code> (Python sync/async), <code>@rfb-rtc/sdk</code> (TypeScript ESM zero-deps), CLI <code>rfb-rtc</code> e proteção opcional de todas as rotas <code>/v1/*</code> via <code>GATEWAY_API_KEY</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="arquitetura">
+      <div class="container">
+        <div class="section-eyebrow">Orquestração Oficial Receita Federal</div>
+        <h2>Arquitetura híbrida conectada aos 3 microserviços oficiais RFB</h2>
+        <p class="section-desc">
+          Propague cabeçalhos de rastreamento (<code>X-Request-ID</code>, <code>X-Correlation-ID</code>) e escolha o motor por ambiente ou por requisição (<code>X-RFB-Mode</code>).
+        </p>
+
+        <div class="arch-box">
+          <div class="arch-flow">
+            <div class="arch-node">
+              <h3>Consumidores &amp; SDKs</h3>
+              <ul>
+                <li>• ERP / Microserviços REST</li>
+                <li>• SDK Python (<code>rfb_rtc_sdk</code>)</li>
+                <li>• SDK TypeScript (<code>@rfb-rtc/sdk</code>)</li>
+                <li>• CLI (<code>rfb-rtc</code>)</li>
+              </ul>
+            </div>
+
+            <div class="arch-arrow" aria-hidden="true">→</div>
+
+            <div class="arch-node highlight">
+              <h3>API Gateway FastAPI (:8000)</h3>
+              <ul>
+                <li>• <code>HybridRouterService</code> + <code>TTLCache</code></li>
+                <li>• <code>RFBLiveClient</code> (httpx async)</li>
+                <li>• <code>SandboxEngine</code> (LC 214/2025)</li>
+                <li>• Header <code>X-RFB-Engine-Mode</code></li>
+              </ul>
+            </div>
+
+            <div class="arch-arrow" aria-hidden="true">→</div>
+
+            <div class="arch-node">
+              <h3>Repositórios Oficiais RFB</h3>
+              <ul>
+                <li>• <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener noreferrer"><code>ReceitaFederal/calculadora-rtc-regime-regular</code></a> (:8080)</li>
+                <li>• <a href="https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional" target="_blank" rel="noopener noreferrer"><code>ReceitaFederal/calculadora-rtc-simples-nacional</code></a> (:8082)</li>
+                <li>• <a href="https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse" target="_blank" rel="noopener noreferrer"><code>ReceitaFederal/calculadora-rtc-gerador-danfse</code></a> (:8081)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inicio-rapido">
+      <div class="container">
+        <div class="section-eyebrow">Início Rápido</div>
+        <h2>Integre em minutos via API, CLI, Python, TypeScript ou Docker</h2>
+        <p class="section-desc">
+          Copie os comandos abaixo para subir a API Gateway localmente ou consumir diretamente com os SDKs.
+        </p>
+
+        <div class="code-shell">
+          <div class="tabs-bar">
+            <div class="tab-buttons" role="tablist" aria-label="Exemplos de uso">
+              <button class="tab-btn active" role="tab" aria-selected="true" data-tab="cli">Instalação &amp; CLI</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="curl">cURL (API Gateway)</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="sdk">Python &amp; TypeScript</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab="docker">Docker Compose</button>
+            </div>
+            <button class="copy-btn" type="button" id="copy-code-btn">Copiar código</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-cli" role="tabpanel">
+<pre><code># Clonar e instalar a API Gateway, SDK Python e CLI rfb-rtc
+git clone https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk.git
+cd receita-federal-calculadora-rtc-api-sdk
+
+uv venv .venv
+uv pip install --python .venv/bin/python -e ".[dev]"
+
+# Iniciar a Gateway FastAPI em http://localhost:8000/docs
+.venv/bin/rfb-rtc serve --mode auto --port 8000
+
+# Calcular Cesta Básica (-100%) e Base Unificada 2027 direto pela CLI
+rfb-rtc calcular --ncm 10063021 --cst 200 --cclasstrib 200003 --base 1000
+rfb-rtc base-unificada --ano 2027 --vprod 1000 --vpis 16.5 --vcofins 76 --vicms 180 --vfcp 20</code></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-curl" role="tabpanel">
+<pre><code># Saúde da API Gateway e status dos 3 microserviços da Receita Federal
+curl -s http://localhost:8000/health
+
+# Cálculo Regime Geral com Imposto Seletivo (NCM 22030000 - cerveja)
+curl -s -X POST http://localhost:8000/v1/regime-geral/calcular \
+  -H "Content-Type: application/json" \
+  -d '{
+    "id": "nfe-2026-001",
+    "dhFatoGerador": "2026-06-15T10:00:00-03:00",
+    "municipio": 3550308,
+    "uf": "SP",
+    "itens": [{
+      "numero": 1,
+      "ncm": "22030000",
+      "cst": "000",
+      "cClassTrib": "000001",
+      "baseCalculo": 1000.0,
+      "aliquotasNominais": {"cbs": 8.8, "ibsUf": 12.2, "ibsMun": 5.5}
+    }]
+  }'</code></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-sdk" role="tabpanel">
+<pre><code># Python SDK (rfb_rtc_sdk)
+from rfb_rtc_sdk import RfbRtcClient
+
+with RfbRtcClient(base_url="http://localhost:8000") as client:
+    res = client.calcular_base_unificada({
+        "anoFatoGerador": 2027, "tipoDocumento": 55, "natureza": "bem",
+        "vProd": 1000.0, "vPIS": 16.5, "vCOFINS": 76.0, "vICMS": 180.0, "vFCP": 20.0
+    })
+    print(res.baseRG, res.avisos)
+
+// TypeScript SDK (@rfb-rtc/sdk — packages/ts-sdk)
+import { RfbRtcClient } from "@rfb-rtc/sdk";
+const tsClient = new RfbRtcClient({ baseUrl: "http://localhost:8000" });
+const erros = await tsClient.dadosAbertos("erros");</code></pre>
+          </div>
+
+          <div class="tab-panel" id="tab-docker" role="tabpanel">
+<pre><code># Subir apenas a API Gateway em modo híbrido/sandbox (:8000)
+docker compose up --build
+
+# Subir Gateway + 3 containers oficiais da Receita Federal
+RFB_MODE=auto docker compose --profile rfb-official up --build</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-eyebrow">Perguntas Frequentes</div>
+        <h2>Dúvidas sobre a API Gateway, SDKs e Reforma Tributária (LC 214/2025)</h2>
+        <p class="section-desc">
+          Entenda como integrar seus sistemas aos cálculos de CBS, IBS, Imposto Seletivo, Simples Nacional e DANFSe.
+        </p>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Por que usar uma API Gateway unificada sobre os 3 repositórios da Receita Federal?</summary>
+            <p>
+              A Receita Federal disponibiliza três projetos independentes (<code>calculadora-rtc-regime-regular</code>, <code>calculadora-rtc-simples-nacional</code> e <code>calculadora-rtc-gerador-danfse</code>) em portas, linguagens e formatos distintos. A Gateway unifica todos sob <code>/v1/*</code>, acrescenta cache <code>TTLCache</code> para Dados Abertos, retries, autenticação opcional via <code>X-API-Key</code>, SDKs tipados e modo Sandbox local.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>O que acontece quando os containers oficiais da Receita Federal não estão ativos?</summary>
+            <p>
+              Com <code>RFB_MODE=auto</code> (padrão), a Gateway detecta a indisponibilidade dos microserviços oficiais e executa imediatamente o <code>SandboxEngine</code> determinístico compatível com a LC 214/2025 e a NT 2026.005, sinalizando <code>X-RFB-Engine-Mode: sandbox</code> na resposta. Em <code>RFB_MODE=live</code>, a falha retorna HTTP 503.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Como a Gateway trata Imposto Seletivo (IS) e Cesta Básica Nacional?</summary>
+            <p>
+              Para produtos sujeitos ao Imposto Seletivo (ex.: NCM <code>22030000</code>), a Gateway calcula <code>vIS</code> e aplica o Art. 12 §1º inc. II da LC 214/2025 somando o IS na base de cálculo de CBS e IBS. Para Cesta Básica Nacional (<code>10063021</code> / <code>200003</code>), aplica redução de 100% com alíquota efetiva zero e memória de cálculo auditável.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Como validar XML NT 2026.005 e emitir PDF DANFSe pela API?</summary>
+            <p>
+              Envie o XML para <code>POST /v1/xml/validate</code> para receber <code>true</code> (HTTP 200) ou erro detalhado HTTP 422 com linha e coluna exatas via <code>lxml</code>. Para emitir DANFSe, envie o XML NFS-e para <code>POST /v1/danfse/pdf?stc=0|1|2&amp;canhoto=true|false</code> e receba bytes reais <code>%PDF-</code> prontos para impressão ou armazenamento.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="suite">
+      <div class="container">
+        <div class="section-eyebrow">Ecossistema Completo</div>
+        <h2>Suíte Completa Receita Federal — 4 Projetos Open-Source</h2>
+        <p class="section-desc">
+          Quatro repositórios independentes construídos sobre os contratos oficiais publicados em <a href="https://github.com/ReceitaFederal" target="_blank" rel="noopener noreferrer" style="color: var(--sky); text-decoration: underline;">github.com/ReceitaFederal</a>.
+        </p>
+
+        <div class="suite-grid">
+          <article class="suite-card current">
+            <div>
+              <span class="card-tag">Projeto 01 • Você está aqui</span>
+              <h3>API Gateway &amp; SDKs (Python, TypeScript e CLI)</h3>
+              <p>Gateway unificada FastAPI, SDK Python, SDK TypeScript e CLI <code>rfb-rtc</code> orquestrando Regime Geral, Simples Nacional, Dados Abertos, XML e DANFSe PDF.</p>
+            </div>
+            <div class="suite-links">
+              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/">Landing Page Atual</a>
+              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div>
+              <span class="card-tag emerald">Projeto 02 • IA &amp; MCP</span>
+              <h3>Copiloto Fiscal IA &amp; Servidor MCP</h3>
+              <p>Servidor Model Context Protocol com 10 ferramentas fiscais determinísticas, 3 recursos legais da LC 214/2025 e Copiloto sem alucinação para IDEs e assistentes de IA.</p>
+            </div>
+            <div class="suite-links">
+              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-copiloto-mcp/">Landing Page</a>
+              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-copiloto-mcp" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div>
+              <span class="card-tag amber">Projeto 03 • Auditoria em Lote</span>
+              <h3>Auditor Fiscal em Lote &amp; Transição 2026–2033</h3>
+              <p>Processamento concorrente de XMLs NF-e/NFC-e/NFS-e, ZIP, CSV e Excel com curva constitucional 2026–2033 e relatórios executivos em HTML, PDF e CSV.</p>
+            </div>
+            <div class="suite-links">
+              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-auditor-lote/">Landing Page</a>
+              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-auditor-lote" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div>
+              <span class="card-tag emerald">Projeto 04 • Interface Visual</span>
+              <h3>Simulador Web Full-Stack (Calculadora RTC)</h3>
+              <p>Interface visual interativa em FastAPI + React com Comparador Regime Geral vs Simples Nacional, Base Unificada 2026–2033, Dados Abertos, Estúdio XML e DANFSe PDF.</p>
+            </div>
+            <div class="suite-links">
+              <a class="suite-link primary" href="https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-simulador-web/">Landing Page</a>
+              <a class="suite-link" href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-simulador-web" target="_blank" rel="noopener noreferrer">Repositório GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>API Gateway &amp; SDKs da Calculadora RTC — Receita Federal</strong> • Projeto comunitário de código aberto sob licença MIT.<br>
+        Compatível com EC 132/2023, LC 214/2025 e NT 2026.005 (sem vínculo institucional oficial com a RFB).
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/ReceitaFederal" target="_blank" rel="noopener noreferrer">ReceitaFederal (Oficial)</a>
+        <a href="https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licença MIT</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      const copyBtn = document.getElementById('copy-code-btn');
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          buttons.forEach((b) => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+          });
+          panels.forEach((panel) => {
+            panel.classList.toggle('active', panel.id === 'tab-' + target);
+          });
+        });
+      });
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const activeCode = document.querySelector('.tab-panel.active pre code');
+          if (!activeCode) return;
+          try {
+            await navigator.clipboard.writeText(activeCode.textContent.trim());
+            const prev = copyBtn.textContent;
+            copyBtn.textContent = 'Copiado!';
+            setTimeout(() => { copyBtn.textContent = prev; }, 1800);
+          } catch (_) {
+            copyBtn.textContent = 'Selecione e copie';
+            setTimeout(() => { copyBtn.textContent = 'Copiar código'; }, 1800);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
