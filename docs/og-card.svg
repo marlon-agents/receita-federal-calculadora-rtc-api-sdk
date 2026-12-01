@@ -1,66 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="API Gateway e SDKs Python/TypeScript + CLI da Calculadora RTC — Receita Federal (LC 214/2025 e NT 2026.005)">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070b14"/>
-      <stop offset="55%" stop-color="#0b152a"/>
-      <stop offset="100%" stop-color="#071a1c"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="55%" stop-color="#10b981"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-    <radialGradient id="glow1" cx="84%" cy="18%" r="42%">
-      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow2" cx="16%" cy="88%" r="38%">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="API Gateway Unificada, SDK Python/TypeScript e CLI — Calculadora RTC da Receita Federal (LC 214/2025 e NT 2026.005)">
+  <rect width="1200" height="630" fill="#09090B"/>
 
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#glow1)"/>
-  <rect width="1200" height="630" fill="url(#glow2)"/>
-
-  <g stroke="#1e293b" stroke-opacity="0.38" stroke-width="1">
-    <path d="M0 126 H1200 M0 252 H1200 M0 378 H1200 M0 504 H1200"/>
-    <path d="M200 0 V630 M400 0 V630 M600 0 V630 M800 0 V630 M1000 0 V630"/>
+  <!-- Grade Blueprint hairline 1px (sem blobs radiais) -->
+  <g stroke="#27272A" stroke-opacity="0.48" stroke-width="1">
+    <path d="M0 90 H1200 M0 180 H1200 M0 270 H1200 M0 360 H1200 M0 450 H1200 M0 540 H1200"/>
+    <path d="M120 0 V630 M240 0 V630 M360 0 V630 M480 0 V630 M600 0 V630 M720 0 V630 M840 0 V630 M960 0 V630 M1080 0 V630"/>
   </g>
 
-  <rect x="44" y="40" width="1112" height="550" rx="24" fill="#0b1220" fill-opacity="0.72" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="44" y="40" width="1112" height="5" rx="2.5" fill="url(#accent)"/>
+  <!-- Moldura estrutural hairline -->
+  <rect x="44" y="40" width="1112" height="550" rx="10" fill="#111113" stroke="#27272A" stroke-width="1.5"/>
+  <rect x="44" y="40" width="1112" height="3" fill="#3B82F6"/>
 
-  <rect x="88" y="84" width="492" height="40" rx="20" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-opacity="0.45"/>
-  <circle cx="112" cy="104" r="6" fill="#10b981"/>
-  <text x="130" y="110" fill="#a7f3d0" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="17" font-weight="600">Compatível com Receita Federal — LC 214/2025 &amp; NT 2026.005</text>
+  <!-- Cabeçalho técnico -->
+  <rect x="80" y="78" width="84" height="30" rx="4" fill="#16161A" stroke="#3F3F46"/>
+  <text x="96" y="98" fill="#3B82F6" font-family="JetBrains Mono, Consolas, ui-monospace, monospace" font-size="14" font-weight="600">RTC/GW</text>
+  <rect x="176" y="78" width="234" height="30" rx="4" fill="#3B82F6" fill-opacity="0.12" stroke="#3B82F6" stroke-opacity="0.45"/>
+  <text x="192" y="98" fill="#93C5FD" font-family="JetBrains Mono, Consolas, ui-monospace, monospace" font-size="13" font-weight="600">LC 214/2025 · NT 2026.005</text>
 
-  <text x="88" y="205" fill="#f8fafc" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="50" font-weight="800" letter-spacing="-0.8">API Gateway, SDKs &amp; CLI</text>
-  <text x="88" y="264" fill="url(#accent)" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="45" font-weight="800" letter-spacing="-0.6">Calculadora RTC — Receita Federal</text>
+  <!-- Coluna Esquerda: Tipografia de Precisão -->
+  <text x="80" y="182" fill="#FAFAFA" font-family="Space Grotesk, Inter, Segoe UI, sans-serif" font-size="48" font-weight="700" letter-spacing="-1.4">API Gateway,</text>
+  <text x="80" y="238" fill="#FAFAFA" font-family="Space Grotesk, Inter, Segoe UI, sans-serif" font-size="48" font-weight="700" letter-spacing="-1.4">SDKs e CLI</text>
+  <text x="80" y="294" fill="#3B82F6" font-family="Space Grotesk, Inter, Segoe UI, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.2">Calculadora RTC</text>
 
-  <text x="88" y="324" fill="#cbd5e1" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="23" font-weight="400">FastAPI Unificada, SDK Python, SDK TypeScript e CLI rfb-rtc para</text>
-  <text x="88" y="358" fill="#cbd5e1" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="23" font-weight="400">CBS, IBS, Imposto Seletivo, Simples Nacional, XML e DANFSe PDF.</text>
+  <text x="80" y="346" fill="#A1A1AA" font-family="Inter, Segoe UI, sans-serif" font-size="20">Orquestração FastAPI dos 3 microserviços</text>
+  <text x="80" y="376" fill="#A1A1AA" font-family="Inter, Segoe UI, sans-serif" font-size="20">oficiais da Receita Federal (Live / Sandbox).</text>
 
-  <g font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="16" font-weight="600">
-    <rect x="88" y="400" width="184" height="42" rx="10" fill="#111c33" stroke="#334155"/>
-    <text x="110" y="427" fill="#38bdf8">FastAPI Gateway</text>
+  <!-- Régua de especificações hairline -->
+  <rect x="80" y="416" width="540" height="72" rx="6" fill="#09090B" stroke="#27272A"/>
+  <line x1="260" y1="416" x2="260" y2="488" stroke="#27272A"/>
+  <line x1="440" y1="416" x2="440" y2="488" stroke="#27272A"/>
 
-    <rect x="288" y="400" width="166" height="42" rx="10" fill="#111c33" stroke="#334155"/>
-    <text x="310" y="427" fill="#10b981">SDK Python</text>
+  <text x="98" y="441" fill="#71717A" font-family="JetBrains Mono, Consolas, monospace" font-size="11">ENDPOINTS</text>
+  <text x="98" y="468" fill="#FAFAFA" font-family="JetBrains Mono, Consolas, monospace" font-size="18" font-weight="600">11 Rotas /v1/*</text>
 
-    <rect x="470" y="400" width="204" height="42" rx="10" fill="#111c33" stroke="#334155"/>
-    <text x="492" y="427" fill="#7dd3fc">SDK TypeScript</text>
+  <text x="278" y="441" fill="#71717A" font-family="JetBrains Mono, Consolas, monospace" font-size="11">CLIENTES</text>
+  <text x="278" y="468" fill="#FAFAFA" font-family="JetBrains Mono, Consolas, monospace" font-size="18" font-weight="600">Py · TS · CLI</text>
 
-    <rect x="690" y="400" width="164" height="42" rx="10" fill="#111c33" stroke="#334155"/>
-    <text x="712" y="427" fill="#f59e0b">CLI rfb-rtc</text>
+  <text x="458" y="441" fill="#71717A" font-family="JetBrains Mono, Consolas, monospace" font-size="11">TESTES</text>
+  <text x="458" y="468" fill="#FAFAFA" font-family="JetBrains Mono, Consolas, monospace" font-size="18" font-weight="600">34/34 Verdes</text>
 
-    <rect x="870" y="400" width="242" height="42" rx="10" fill="#111c33" stroke="#334155"/>
-    <text x="892" y="427" fill="#a7f3d0">Motor Live / Sandbox</text>
+  <!-- Coluna Direita: Mini Console HTTP Blueprint -->
+  <rect x="656" y="78" width="464" height="410" rx="8" fill="#0C0C0F" stroke="#27272A" stroke-width="1.5"/>
+  <rect x="656" y="78" width="464" height="42" rx="8" fill="#16161A"/>
+  <line x1="656" y1="120" x2="1120" y2="120" stroke="#27272A"/>
+
+  <rect x="674" y="90" width="46" height="20" rx="3" fill="#3B82F6" fill-opacity="0.16" stroke="#3B82F6" stroke-opacity="0.5"/>
+  <text x="683" y="104" fill="#3B82F6" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="600">POST</text>
+  <text x="730" y="104" fill="#FAFAFA" font-family="JetBrains Mono, Consolas, monospace" font-size="12">/v1/regime-geral/observabilidade</text>
+
+  <!-- Cabeçalhos HTTP -->
+  <text x="676" y="148" fill="#3B82F6" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="600">HTTP/1.1 200 OK · 3.8 ms</text>
+  <text x="676" y="172" fill="#71717A" font-family="JetBrains Mono, Consolas, monospace" font-size="12">X-RFB-Engine-Mode: <tspan fill="#3B82F6" font-weight="600">sandbox</tspan></text>
+  <text x="676" y="194" fill="#71717A" font-family="JetBrains Mono, Consolas, monospace" font-size="12">x-warning-dados-simulados: <tspan fill="#F59E0B" font-weight="600">true</tspan></text>
+  <line x1="656" y1="210" x2="1120" y2="210" stroke="#27272A"/>
+
+  <!-- Alerta âmbar cirúrgico REG-011 -->
+  <rect x="674" y="224" width="428" height="48" rx="4" fill="#D97706" fill-opacity="0.14" stroke="#D97706" stroke-opacity="0.55"/>
+  <text x="688" y="244" fill="#F59E0B" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="600">REG-011 · INCONSISTENCIA_ENTRADA</text>
+  <text x="688" y="262" fill="#FDE68A" font-family="JetBrains Mono, Consolas, monospace" font-size="11">NCM 02013000 incompatível com cClassTrib 200035</text>
+
+  <!-- Corpo JSON -->
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="12" fill="#E4E4E7">
+    <text x="676" y="302">{</text>
+    <text x="692" y="324"><tspan fill="#93C5FD">"cestaBasica_10063021"</tspan>: { <tspan fill="#93C5FD">"reducao"</tspan>: <tspan fill="#60A5FA">100.0</tspan> },</text>
+    <text x="692" y="346"><tspan fill="#93C5FD">"seletivo_22030000"</tspan>: {</text>
+    <text x="708" y="368"><tspan fill="#93C5FD">"vBCIS"</tspan>: <tspan fill="#60A5FA">1000.00</tspan>, <tspan fill="#93C5FD">"vIS"</tspan>: <tspan fill="#60A5FA">140.00</tspan>,</text>
+    <text x="708" y="390"><tspan fill="#93C5FD">"vBC_IBSCBS"</tspan>: <tspan fill="#60A5FA">1140.00</tspan></text>
+    <text x="692" y="412">},</text>
+    <text x="692" y="434"><tspan fill="#93C5FD">"danfse"</tspan>: <tspan fill="#E4E4E7">"%PDF-1.4 · stc=0|1|2"</tspan></text>
+    <text x="676" y="456">}</text>
   </g>
 
-  <line x1="88" y1="490" x2="1112" y2="490" stroke="#1e293b" stroke-width="1"/>
-  <text x="88" y="540" fill="#94a3b8" font-family="Consolas, ui-monospace, monospace" font-size="18">github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk</text>
-  <rect x="976" y="514" width="136" height="38" rx="10" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.45"/>
-  <text x="1001" y="539" fill="#a7f3d0" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="16" font-weight="700">Licença MIT</text>
+  <!-- Rodapé técnico -->
+  <line x1="80" y1="522" x2="1120" y2="522" stroke="#27272A"/>
+  <text x="80" y="556" fill="#A1A1AA" font-family="JetBrains Mono, Consolas, monospace" font-size="15">github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk</text>
+  <rect x="1004" y="534" width="116" height="32" rx="4" fill="#16161A" stroke="#3F3F46"/>
+  <text x="1020" y="555" fill="#FAFAFA" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600">Licença MIT</text>
 </svg>
