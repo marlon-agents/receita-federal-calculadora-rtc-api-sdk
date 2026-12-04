@@ -10,7 +10,7 @@
 
 Se você identificar uma vulnerabilidade de segurança — como falhas na validação `X-API-Key`, processamento XML (`lxml`/XXE), geração de PDF DANFSe ou propagação de cabeçalhos HTTP na API Gateway — **não abra uma issue pública**.
 
-1. Utilize a aba **Security → Report a vulnerability** (*Private Vulnerability Reporting*) neste repositório no GitHub ou contate o mantenedor em [@marlonferreira1800-hue](https://github.com/marlonferreira1800-hue).
+1. Utilize a aba **Security → Report a vulnerability** (*Private Vulnerability Reporting*) neste repositório no GitHub ou contate o mantenedor em [@marlon-agents](https://github.com/marlon-agents).
 2. Descreva o cenário de reprodução, cabeçalhos/payloads mínimos e impacto estimado.
 3. Confirmaremos o recebimento em até **48 horas** para coordenação da correção.
 
