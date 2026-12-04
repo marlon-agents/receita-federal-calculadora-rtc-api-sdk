@@ -8,9 +8,9 @@ type: software
 authors:
   - family-names: "Ferreira"
     given-names: "Marlon"
-    alias: "marlonferreira1800-hue"
-repository-code: "https://github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk"
-url: "https://marlonferreira1800-hue.github.io/receita-federal-calculadora-rtc-api-sdk/"
+    alias: "marlon-agents"
+repository-code: "https://github.com/marlon-agents/receita-federal-calculadora-rtc-api-sdk"
+url: "https://marlon-agents.github.io/receita-federal-calculadora-rtc-api-sdk/"
 abstract: "API Gateway unificada em FastAPI, SDK Python, SDK TypeScript e CLI rfb-rtc para integrar sistemas aos repositórios oficiais da Calculadora RTC da Receita Federal (Reforma Tributária LC 214/2025 e NT 2026.005) com motor híbrido live/sandbox."
 keywords:
   - receita-federal
