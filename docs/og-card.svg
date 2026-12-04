@@ -73,7 +73,7 @@
 
   <!-- Rodapé técnico -->
   <line x1="80" y1="522" x2="1120" y2="522" stroke="#27272A"/>
-  <text x="80" y="556" fill="#A1A1AA" font-family="JetBrains Mono, Consolas, monospace" font-size="15">github.com/marlonferreira1800-hue/receita-federal-calculadora-rtc-api-sdk</text>
+  <text x="80" y="556" fill="#A1A1AA" font-family="JetBrains Mono, Consolas, monospace" font-size="15">github.com/marlon-agents/receita-federal-calculadora-rtc-api-sdk</text>
   <rect x="1004" y="534" width="116" height="32" rx="4" fill="#16161A" stroke="#3F3F46"/>
   <text x="1020" y="555" fill="#FAFAFA" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600">Licença MIT</text>
 </svg>
